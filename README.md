@@ -8,7 +8,7 @@ curl -fsSL https://raw.githubusercontent.com/santiagofavrin/123os-install/main/i
 
 ## Work machine
 
-`work.sh` sets up a work machine: a fresh Omarchy (Arch Linux) with the user name `san`. It downloads a fixed version of the Bitwarden CLI and checks its hash, asks for the Bitwarden account for work, reads the keys and secrets from its notes, and downloads and applies the private `123os-work` repository.
+`work.sh` gets the key of a private repository from Bitwarden, downloads that repository and starts its setup. It needs a fresh Omarchy (Arch Linux).
 
 ```sh
 bash <(curl -fsSL https://raw.githubusercontent.com/santiagofavrin/123os-install/main/work.sh)

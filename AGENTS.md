@@ -52,12 +52,11 @@ The entire installer is `install.sh` — a single Bash script. Execution flow:
 
 ## Work machines
 
-`work.sh` is a second, independent entry point for the private `santiagofavrin/123os-work` repository. It is public: it must not name an account, an employer or a machine. It hardcodes the repository slug, the Bitwarden note names ("SSH key - <key>" and "123os secrets - <path>"), the folder with the keys, and the handoff to `bin/setup-work-machine.sh`.
+`work.sh` is a second, independent entry point. Its only job is to get one key from Bitwarden, clone one private repository with it, and start `bin/setup-work-machine.sh` there. Keep it that small: everything else, checks and other secrets included, belongs in the private repository. It must not name an account, an employer, a machine or another secret.
 
 - The Bitwarden CLI is pinned by version and SHA-256. To update it, take both from the `cli-v*` release of `bitwarden/clients`. Never install it from npm here.
-- The CLI, its session and the unlocked notes live in `/dev/shm` and are removed on exit. The master password only goes to `bw` itself.
+- The CLI, its session and the key live in `/dev/shm` and are removed before the handoff and on exit. The master password only goes to `bw` itself.
 - It must run from a file, because `bw` and `sudo` ask questions.
-- Test it with `sync/prove.sh` of the `123os` repository, which runs it in a container with a stand-in for `bw`.
 
 ## Interactive prompt constraints
 
